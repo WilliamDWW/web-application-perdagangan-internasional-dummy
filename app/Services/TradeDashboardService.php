@@ -18,7 +18,7 @@ class TradeDashboardService
     {
         return Cache::remember(TradeService::DASHBOARD_CACHE_KEY, now()->addMinutes(10), function () {
             // Subquery deduplikasi sumber: pilih sumber dengan priority terkecil (tertinggi) yang sudah punya versi approved
-            $dedupedSql = "
+            $dedupedSql = '
                 SELECT tr.id, tr.reporter_country_id, tr.partner_country_id, tr.product_id,
                        tr.data_source_id, tr.year, tr.trade_type, v.value_usd,
                        ROW_NUMBER() OVER (
@@ -29,7 +29,7 @@ class TradeDashboardService
                 INNER JOIN trade_record_versions v ON v.id = tr.current_approved_version_id
                 INNER JOIN data_sources ds ON ds.id = tr.data_source_id
                 WHERE tr.current_approved_version_id IS NOT NULL
-            ";
+            ';
 
             $totals = DB::selectOne("
                 SELECT

@@ -8,10 +8,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class TradeRecordVersion extends Model
 {
     public const STATUS_PENDING = 'pending';
+
     public const STATUS_APPROVED = 'approved';
+
     public const STATUS_REJECTED = 'rejected';
 
     public const CHANGE_CREATE = 'create';
+
     public const CHANGE_REVISION = 'revision';
 
     protected $fillable = [

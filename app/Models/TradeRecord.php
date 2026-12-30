@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class TradeRecord extends Model
 {
     public const TYPE_EXPORT = 'Export';
+
     public const TYPE_IMPORT = 'Import';
 
     protected $fillable = [

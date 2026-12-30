@@ -23,7 +23,7 @@ class EnsureRole
         if (! $user->hasRole(...$roles)) {
             if ($request->expectsJson()) {
                 return response()->json([
-                    'message' => 'Forbidden. Role Anda (' . $user->role . ') tidak memiliki hak akses untuk aksi ini.',
+                    'message' => 'Forbidden. Role Anda ('.$user->role.') tidak memiliki hak akses untuk aksi ini.',
                 ], 403);
             }
 

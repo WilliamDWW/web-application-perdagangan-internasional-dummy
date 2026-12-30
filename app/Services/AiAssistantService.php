@@ -117,16 +117,16 @@ class AiAssistantService
         }
 
         // Pilih satu sumber prioritas tertinggi per (hs_code, year) agar tidak double-counting
-        $deduped = $rows->groupBy(fn ($r) => $r->hs_code . '|' . $r->year)->map(fn ($g) => $g->first())->values();
+        $deduped = $rows->groupBy(fn ($r) => $r->hs_code.'|'.$r->year)->map(fn ($g) => $g->first())->values();
         $totalUsd = $deduped->sum(fn ($r) => (float) $r->value_usd);
 
-        $breakdown = $deduped->map(fn ($r) => "HS {$r->hs_code} ({$r->product_name}) tahun {$r->year}: USD " . number_format((float) $r->value_usd, 2) . " [sumber: {$r->source_name}]")->implode('; ');
+        $breakdown = $deduped->map(fn ($r) => "HS {$r->hs_code} ({$r->product_name}) tahun {$r->year}: USD ".number_format((float) $r->value_usd, 2)." [sumber: {$r->source_name}]")->implode('; ');
         $yearLabel = $year ? " pada tahun {$year}" : '';
 
         return [
             'answerable' => true,
             'verification_status' => 'VERIFIED_AGAINST_DB',
-            'answer' => "Total nilai {$tradeType} Indonesia ke {$partnerName}{$yearLabel} (berdasarkan data terpublikasi dan deduplikasi sumber prioritas) adalah USD " . number_format($totalUsd, 2) . ". Rincian: {$breakdown}.",
+            'answer' => "Total nilai {$tradeType} Indonesia ke {$partnerName}{$yearLabel} (berdasarkan data terpublikasi dan deduplikasi sumber prioritas) adalah USD ".number_format($totalUsd, 2).". Rincian: {$breakdown}.",
             'evidence' => [
                 'filter' => ['reporter' => 'Indonesia', 'partner' => $partnerName, 'trade_type' => $tradeType, 'year' => $year],
                 'total_usd' => round($totalUsd, 2),
@@ -174,12 +174,12 @@ class AiAssistantService
         }
 
         $top = $rows[0];
-        $listText = collect($rows)->map(fn ($r, $i) => ($i + 1) . ". HS {$r->hs_code} ({$r->product_name}): +{$r->growth_pct}% (2023: USD " . number_format((float) $r->export_2023, 2) . ' -> 2024: USD ' . number_format((float) $r->export_2024, 2) . ')')->implode(' | ');
+        $listText = collect($rows)->map(fn ($r, $i) => ($i + 1).". HS {$r->hs_code} ({$r->product_name}): +{$r->growth_pct}% (2023: USD ".number_format((float) $r->export_2023, 2).' -> 2024: USD '.number_format((float) $r->export_2024, 2).')')->implode(' | ');
 
         return [
             'answerable' => true,
             'verification_status' => 'VERIFIED_AGAINST_DB',
-            'answer' => "Produk dengan pertumbuhan ekspor tertinggi (2024 vs 2023) adalah HS {$top->hs_code} ({$top->product_name}) sebesar +{$top->growth_pct}% (naik USD " . number_format((float) $top->growth_usd, 2) . "). 3 Besar: {$listText}.",
+            'answer' => "Produk dengan pertumbuhan ekspor tertinggi (2024 vs 2023) adalah HS {$top->hs_code} ({$top->product_name}) sebesar +{$top->growth_pct}% (naik USD ".number_format((float) $top->growth_usd, 2)."). 3 Besar: {$listText}.",
             'evidence' => [
                 'top_3_growth' => $rows,
             ],
@@ -219,7 +219,7 @@ class AiAssistantService
         return [
             'answerable' => true,
             'verification_status' => 'VERIFIED_AGAINST_DB',
-            'answer' => 'Ya, terdapat ' . count($rows) . " data yang memiliki perbedaan nilai antar-sumber terpublikasi: {$summary}.",
+            'answer' => 'Ya, terdapat '.count($rows)." data yang memiliki perbedaan nilai antar-sumber terpublikasi: {$summary}.",
             'evidence' => ['differences' => $rows],
         ];
     }
@@ -253,7 +253,7 @@ class AiAssistantService
             return $this->insufficient('Belum ada data terpublikasi untuk menghitung neraca perdagangan.');
         }
 
-        $text = collect($rows)->map(fn ($r) => "{$r->partner}: USD " . number_format((float) $r->balance_usd, 2))->implode('; ');
+        $text = collect($rows)->map(fn ($r) => "{$r->partner}: USD ".number_format((float) $r->balance_usd, 2))->implode('; ');
 
         return [
             'answerable' => true,

@@ -95,7 +95,7 @@ class DatabaseSeeder extends Seeder
 
             $record->update(['current_approved_version_id' => $version->id]);
 
-            AuditLog::record($verifikator->id, 'approve', "Menyetujui data awal {$reporter}-{$partner} HS {$hsCode} ({$year} {$type}) senilai USD " . number_format($valueUsd, 2), $version);
+            AuditLog::record($verifikator->id, 'approve', "Menyetujui data awal {$reporter}-{$partner} HS {$hsCode} ({$year} {$type}) senilai USD ".number_format($valueUsd, 2), $version);
 
             return $record;
         };

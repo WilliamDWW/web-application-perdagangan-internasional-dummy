@@ -76,7 +76,7 @@ class TradeService
             AuditLog::record(
                 $user->id,
                 'create_submission',
-                "Mengajukan data baru #{$record->id} v1 senilai USD " . number_format($valueUsd, 2),
+                "Mengajukan data baru #{$record->id} v1 senilai USD ".number_format($valueUsd, 2),
                 $version,
                 ['trade_record_id' => $record->id],
                 $ip
@@ -134,7 +134,7 @@ class TradeService
         AuditLog::record(
             $user->id,
             'create_revision',
-            "Mengajukan revisi v{$nextVersion} untuk TradeRecord #{$record->id} senilai USD " . number_format($valueUsd, 2),
+            "Mengajukan revisi v{$nextVersion} untuk TradeRecord #{$record->id} senilai USD ".number_format($valueUsd, 2),
             $version,
             ['trade_record_id' => $record->id, 'version_number' => $nextVersion],
             $ip
@@ -193,13 +193,27 @@ class TradeService
             $product = $products[strtolower($hsCode)] ?? null;
             $source = $sources[strtolower($sourceName)] ?? null;
 
-            if (! $reporter) $errors[] = "Negara reporter '{$reporterName}' tidak ditemukan";
-            if (! $partner) $errors[] = "Negara partner '{$partnerName}' tidak ditemukan";
-            if (! $product) $errors[] = "HS Code '{$hsCode}' tidak terdaftar";
-            if (! $source) $errors[] = "Sumber '{$sourceName}' tidak terdaftar/nonaktif";
-            if ($year < 1990 || $year > 2100) $errors[] = 'Tahun tidak valid';
-            if (! in_array($tradeType, ['Export', 'Import'], true)) $errors[] = 'Jenis harus Export/Import';
-            if (! is_numeric($valueRaw) || (float) $valueRaw <= 0) $errors[] = 'Nilai USD harus > 0';
+            if (! $reporter) {
+                $errors[] = "Negara reporter '{$reporterName}' tidak ditemukan";
+            }
+            if (! $partner) {
+                $errors[] = "Negara partner '{$partnerName}' tidak ditemukan";
+            }
+            if (! $product) {
+                $errors[] = "HS Code '{$hsCode}' tidak terdaftar";
+            }
+            if (! $source) {
+                $errors[] = "Sumber '{$sourceName}' tidak terdaftar/nonaktif";
+            }
+            if ($year < 1990 || $year > 2100) {
+                $errors[] = 'Tahun tidak valid';
+            }
+            if (! in_array($tradeType, ['Export', 'Import'], true)) {
+                $errors[] = 'Jenis harus Export/Import';
+            }
+            if (! is_numeric($valueRaw) || (float) $valueRaw <= 0) {
+                $errors[] = 'Nilai USD harus > 0';
+            }
 
             if ($errors) {
                 $summary['error']++;
@@ -209,6 +223,7 @@ class TradeService
                     'message' => implode('; ', $errors),
                     'raw' => compact('reporterName', 'partnerName', 'hsCode', 'year', 'tradeType', 'valueRaw', 'sourceName'),
                 ];
+
                 continue;
             }
 
@@ -223,6 +238,7 @@ class TradeService
                     'message' => 'Duplikat identik di dalam file yang sama',
                     'raw' => compact('reporterName', 'partnerName', 'hsCode', 'year', 'tradeType', 'valueRaw', 'sourceName'),
                 ];
+
                 continue;
             }
             $seenInFile[$key] = $valueUsd;
@@ -246,6 +262,7 @@ class TradeService
                         'message' => "Duplikat identik dengan data di database (v{$latest->version_number}, {$latest->status})",
                         'raw' => compact('reporterName', 'partnerName', 'hsCode', 'year', 'tradeType', 'valueRaw', 'sourceName'),
                     ];
+
                     continue;
                 }
 
@@ -253,7 +270,7 @@ class TradeService
                 $previewRows[] = [
                     'line' => $lineNum,
                     'status' => 'revision',
-                    'message' => "Usulan revisi atas data yang sudah ada (nilai sebelumnya: USD " . number_format((float) ($latest?->value_usd ?? 0), 2) . ')',
+                    'message' => 'Usulan revisi atas data yang sudah ada (nilai sebelumnya: USD '.number_format((float) ($latest?->value_usd ?? 0), 2).')',
                     'payload' => [
                         'reporter_country_id' => $reporter->id,
                         'partner_country_id' => $partner->id,
@@ -265,6 +282,7 @@ class TradeService
                     ],
                     'raw' => compact('reporterName', 'partnerName', 'hsCode', 'year', 'tradeType', 'valueRaw', 'sourceName'),
                 ];
+
                 continue;
             }
 
@@ -402,7 +420,7 @@ class TradeService
             AuditLog::record(
                 $verifier->id,
                 'approve',
-                "Menyetujui TradeRecord #{$record->id} v{$version->version_number} (USD " . number_format((float) $version->value_usd, 2) . ')',
+                "Menyetujui TradeRecord #{$record->id} v{$version->version_number} (USD ".number_format((float) $version->value_usd, 2).')',
                 $version,
                 ['trade_record_id' => $record->id, 'version_number' => $version->version_number],
                 $ip
@@ -464,6 +482,7 @@ class TradeService
             }
             if ($header === null) {
                 $header = array_map(fn ($h) => strtolower(trim((string) preg_replace('/^\xEF\xBB\xBF/', '', $h))), $line);
+
                 continue;
             }
             $assoc = [];
@@ -485,7 +504,7 @@ class TradeService
             ]);
         }
 
-        $zip = new ZipArchive();
+        $zip = new ZipArchive;
         if ($zip->open($path) !== true) {
             throw ValidationException::withMessages(['file' => 'File XLSX tidak dapat dibuka.']);
         }

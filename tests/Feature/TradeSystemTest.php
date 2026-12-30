@@ -9,7 +9,6 @@ use App\Models\TradeRecord;
 use App\Models\TradeRecordVersion;
 use App\Models\User;
 use App\Services\TradeDashboardService;
-use App\Services\TradeService;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
