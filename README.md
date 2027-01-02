@@ -167,5 +167,9 @@ Seluruh skenario di atas (1, 2, 3, dan 5) telah dibuktikan melalui simulasi uji 
 
 ## 7. Catatan Penggunaan AI
 
-Sesuai instruksi umum, pengembangan prototipe ini dibantu oleh AI coding assistant (**Antigravity**) untuk perancangan skema migrasi, implementasi service/controller/view Laravel, penulisan query SQL, serta penyusunan _feature test_. Seluruh kode, migrasi database, dan hasil pengujian (`php artisan test`) diverifikasi secara langsung pada environment lokal.
-"# web-application-perdagangan-internasional-dummy"
+| Alat | Tujuan | Bagian yang Dibantu | Verifikasi | Perubahan |
+|---|---|---|---|---|
+| Antigravity | Membangun prototipe | Skema migrasi, kode Laravel, query SQL, feature test | `php artisan test` dan uji di browser | Dipakai sebagai dasar; konfigurasi build, format kode, dan tes diperbaiki |
+| Claude | Bantuan teknis dan materi | Instalasi Git, perbaikan CI, query SQL, materi presentasi, contoh CSV | Build, test, dan query di phpMyAdmin | Konfigurasi Vite, paket npm, format kode, hapus tes bawaan template, baseline PHPStan |
+
+Seluruh hasil bantuan AI diperiksa kembali, dan penulis bertanggung jawab atas seluruh hasil pengerjaan.
