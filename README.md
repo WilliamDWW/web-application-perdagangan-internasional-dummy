@@ -8,13 +8,20 @@ Prototipe sistem informasi berbasis **Laravel 13 + MySQL** untuk mengelola data 
 
 ### Prasyarat
 
-- PHP >= 8.3 (teruji pada PHP 8.4.0) & Composer
+- PHP >= 8.4 (teruji pada PHP 8.4.0) & Composer
 - MySQL (mis. XAMPP)
 - Database kosong bernama `perdagangan_internasional`
 
 ### Langkah Instalasi
 
-1. Salin `.env.example` ke `.env` (atau gunakan `.env` yang sudah dikonfigurasi) dan pastikan koneksi database mengarah ke `perdagangan_internasional`:
+1. Pasang dependensi dan siapkan file `.env`:
+    ```bash
+    composer install
+    npm install
+    copy .env.example .env
+    php artisan key:generate
+    ```
+2. Pastikan koneksi database di `.env` mengarah ke `perdagangan_internasional`:
     ```env
     DB_CONNECTION=mysql
     DB_HOST=127.0.0.1
@@ -23,21 +30,22 @@ Prototipe sistem informasi berbasis **Laravel 13 + MySQL** untuk mengelola data 
     DB_USERNAME=root
     DB_PASSWORD=
     ```
-2. Jalankan migrasi dan _seeder_ (mengisi 8 data awal dari PDF + data dummy pengujian):
+3. Jalankan migrasi dan _seeder_ (mengisi 8 data awal dari PDF + data dummy pengujian):
     ```bash
     php artisan migrate:fresh --seed
     ```
-3. Jalankan server lokal:
+4. Build tampilan lalu jalankan server lokal:
     ```bash
+    npm run build
     php artisan serve
     ```
-4. Buka `http://127.0.0.1:8000` dan gunakan akun simulasi (password: `password`):
+5. Buka `http://127.0.0.1:8000` dan gunakan akun simulasi (password: `password`):
     - **Operator 1:** `operator1@kemlu.go.id`
     - **Operator 2:** `operator2@kemlu.go.id`
     - **Verifikator:** `verifikator@kemlu.go.id`
     - **Viewer (Pimpinan):** `viewer@kemlu.go.id`
 
-Contoh file CSV untuk uji upload tersedia di `storage/app/samples/sample_trade_upload.csv`.
+Contoh file CSV untuk uji upload tersedia di `database/samples/uji_upload.csv`.
 
 ---
 
